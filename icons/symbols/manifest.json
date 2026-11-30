@@ -381,9 +381,9 @@
     {
       "id": "betty-la-fea",
       "categoria": "cultura",
-      "estado": "rechazado",
-      "intentos": 1,
-      "notas": "forma A; caricatura generica (gafas, capul, frenillos). Personaje de RCN / Fernando Gaitan: revisar uso comercial antes de retomar",
+      "estado": "aprobado",
+      "intentos": 2,
+      "notas": "forma B; trazo expandido a contorno (fill)",
       "historial": [
         {
           "fecha": "2026-09-15",
@@ -399,6 +399,16 @@
           "fecha": "2026-09-15",
           "accion": "rechazado",
           "nota": "saltar por ahora; el archivo queda en icons/symbols/cultura para retomarlo"
+        },
+        {
+          "fecha": "2026-11-29",
+          "accion": "generado",
+          "nota": "aporte externo; normalizado a la spec (estilo en el svg raiz, currentColor) y optimizado con SVGO; reemplaza el dibujo rechazado anterior"
+        },
+        {
+          "fecha": "2026-11-29",
+          "accion": "aprobado",
+          "nota": ""
         }
       ]
     },
@@ -461,6 +471,325 @@
           "fecha": "2026-09-15",
           "accion": "rechazado",
           "nota": "saltar por ahora; el archivo queda en icons/symbols/cultura para retomarlo"
+        }
+      ]
+    },
+    {
+      "id": "camiseta-seleccion-colombia",
+      "categoria": "deportes",
+      "estado": "rechazado",
+      "intentos": 1,
+      "notas": "forma A; camiseta de frente con cuello en V con ribete, puños con franja y escudo. Saltado: le falta mucho detalle; retomar",
+      "historial": [
+        {
+          "fecha": "2026-09-28",
+          "accion": "generado",
+          "nota": "desde cero con referencias (camiseta adidas Mundial 2026 FCF, Lucide shirt, Tabler shirt-sport): silueta, V con ribete, puños, escudo"
+        },
+        {
+          "fecha": "2026-09-28",
+          "accion": "rechazado",
+          "nota": "le falta mucho detalle; el archivo queda en icons/symbols/deportes para retomarlo"
+        }
+      ]
+    },
+    {
+      "id": "empanada",
+      "categoria": "gastronomia",
+      "estado": "rechazado",
+      "intentos": 1,
+      "notas": "forma A; media luna inclinada en 3/4 con repulgue ondulado, linea de sellado, burbujas de fritura y gajo de limon. Saltado sin feedback; retomar",
+      "historial": [
+        {
+          "fecha": "2026-09-28",
+          "accion": "generado",
+          "nota": "desde cero con referencias (Marca Pais, Paulina Cocina, Ara, Bonviveur): media luna frita de maiz, repulgue de 12 ondas, 3 burbujas, gajo de limon"
+        },
+        {
+          "fecha": "2026-09-28",
+          "accion": "rechazado",
+          "nota": "saltar por ahora; el archivo queda en icons/symbols/gastronomia para retomarlo"
+        }
+      ]
+    },
+    {
+      "id": "chocolo",
+      "categoria": "gastronomia",
+      "estado": "rechazado",
+      "intentos": 1,
+      "notas": "forma A; mazorca diagonal con granos en hileras alternadas, capacho de dos hojas, tallo y pelos. Saltado sin feedback; retomar",
+      "historial": [
+        {
+          "fecha": "2026-09-28",
+          "accion": "generado",
+          "nota": "desde cero con referencias (Tabler, Lucide): mazorca con punta redondeada, 16 granos en hileras alternadas, dos hojas abiertas, tallo, dos hebras de pelo"
+        },
+        {
+          "fecha": "2026-09-29",
+          "accion": "rechazado",
+          "nota": "saltar por ahora; el archivo queda en icons/symbols/gastronomia para retomarlo"
+        }
+      ]
+    },
+    {
+      "id": "grano-de-cafe",
+      "categoria": "gastronomia",
+      "estado": "aprobado",
+      "intentos": 3,
+      "notas": "forma A; dos granos: frontal gordo a 45° con surco en S de punta a punta, trasero parcialmente oculto con su propio surco en S",
+      "historial": [
+        {
+          "fecha": "2026-09-29",
+          "accion": "generado",
+          "nota": "desde cero: dos granos separados, surco como ranura corta, grano trasero con lomo (refs Yo Amo el Cafe, Coffee Machine Tools, Sabora)"
+        },
+        {
+          "fecha": "2026-09-29",
+          "accion": "feedback",
+          "nota": "no se parece; buscar otras referencias. Rehecho con Phosphor/Streamline/Hugeicons coffee-bean: grano mas redondo, surco en S de punta a punta, grano trasero ocultado detras del frontal"
+        },
+        {
+          "fecha": "2026-09-29",
+          "accion": "feedback",
+          "nota": "mas detalle al grano de atras: se reemplaza el lomo por su propio surco en banda S de punta a punta, recortado donde lo tapa el frontal"
+        },
+        {
+          "fecha": "2026-09-29",
+          "accion": "aprobado",
+          "nota": ""
+        }
+      ]
+    },
+    {
+      "id": "arepa-de-huevo",
+      "categoria": "gastronomia",
+      "estado": "rechazado",
+      "intentos": 2,
+      "notas": "forma A; arepa abierta como bolsillo: tapa levantada con burbujas de fritura y disco base con huevo frito (clara ondulada + yema); bordes organicos. Saltado sin feedback; retomar",
+      "historial": [
+        {
+          "fecha": "2026-09-29",
+          "accion": "generado",
+          "nota": "arepa inflada en 3/4 (domo sobre disco) con mordida arriba a la derecha dejando ver clara y yema (refs Paulina Cocina, El Tiempo, Wikipedia Festival, Laylita)"
+        },
+        {
+          "fecha": "2026-09-29",
+          "accion": "feedback",
+          "nota": "no quedo bien, recrear con otras referencias. Rehecha con fotos de Wikimedia Commons (Arepa de huevo por dentro.jpg): arepa abierta como bolsillo, tapa levantada, huevo frito visible sobre el disco base"
+        },
+        {
+          "fecha": "2026-09-29",
+          "accion": "rechazado",
+          "nota": "saltar por ahora; enfoques descartados: domo con mordida, mitad cortada con capas (parecia hamburguesa), bolsillo abierto con huevo frito (tapa tipo concha)"
+        }
+      ]
+    },
+    {
+      "id": "tunjo-muisca",
+      "categoria": "historia",
+      "estado": "en-revision",
+      "intentos": 2,
+      "notas": "forma A; tunjo frontal: tocado semicircular con 5 rayos, cara alargada, orejeras en espiral pegadas a la cara, cuello, hombros con brazos en tira, torso con colgantes, piernas en tira",
+      "historial": [
+        {
+          "fecha": "2026-09-29",
+          "accion": "generado",
+          "nota": "desde cero con refs (Wikimedia Commons Museo del Oro foto 8439, Banrepcultural, Plazas): tocado rectangular, cara de escudo, orejeras circulares, cuerpo trapezoidal, brazos de alambre, piernas de hilo"
+        },
+        {
+          "fecha": "2026-09-29",
+          "accion": "feedback",
+          "nota": "los circulos estan separados de la figura y no tiene la forma adecuada. Rehecho con foto 8451 (Mariordo, CC BY-SA 4.0): tocado semicircular con rayos, cara alargada, orejeras pegadas, figura alargada con brazos colgantes y piernas en tira"
+        }
+      ]
+    },
+    {
+      "id": "zarigueya",
+      "categoria": "naturaleza",
+      "estado": "aprobado",
+      "intentos": 0,
+      "notas": "forma A; trazo vivo de 2 px",
+      "historial": [
+        {
+          "fecha": "2026-11-29",
+          "accion": "generado",
+          "nota": "aporte externo; normalizado a la spec (estilo en el svg raiz, currentColor) y optimizado con SVGO"
+        },
+        {
+          "fecha": "2026-11-29",
+          "accion": "aprobado",
+          "nota": ""
+        }
+      ]
+    },
+    {
+      "id": "chiguiro",
+      "categoria": "naturaleza",
+      "estado": "aprobado",
+      "intentos": 0,
+      "notas": "forma A; trazo vivo de 2 px",
+      "historial": [
+        {
+          "fecha": "2026-11-29",
+          "accion": "generado",
+          "nota": "aporte externo; normalizado a la spec (estilo en el svg raiz, currentColor) y optimizado con SVGO"
+        },
+        {
+          "fecha": "2026-11-29",
+          "accion": "aprobado",
+          "nota": ""
+        }
+      ]
+    },
+    {
+      "id": "colibri-barbudito",
+      "categoria": "naturaleza",
+      "estado": "aprobado",
+      "intentos": 0,
+      "notas": "forma A; trazo vivo de 2 px",
+      "historial": [
+        {
+          "fecha": "2026-11-29",
+          "accion": "generado",
+          "nota": "aporte externo; normalizado a la spec (estilo en el svg raiz, currentColor) y optimizado con SVGO"
+        },
+        {
+          "fecha": "2026-11-29",
+          "accion": "aprobado",
+          "nota": ""
+        }
+      ]
+    },
+    {
+      "id": "constitucion-politica",
+      "categoria": "historia",
+      "estado": "aprobado",
+      "intentos": 0,
+      "notas": "forma A; trazo vivo de 2 px",
+      "historial": [
+        {
+          "fecha": "2026-11-29",
+          "accion": "generado",
+          "nota": "aporte externo; normalizado a la spec (estilo en el svg raiz, currentColor) y optimizado con SVGO"
+        },
+        {
+          "fecha": "2026-11-29",
+          "accion": "aprobado",
+          "nota": ""
+        }
+      ]
+    },
+    {
+      "id": "poporo-quimbaya",
+      "categoria": "historia",
+      "estado": "aprobado",
+      "intentos": 0,
+      "notas": "forma A; trazo vivo de 2 px",
+      "historial": [
+        {
+          "fecha": "2026-11-29",
+          "accion": "generado",
+          "nota": "aporte externo; normalizado a la spec (estilo en el svg raiz, currentColor) y optimizado con SVGO"
+        },
+        {
+          "fecha": "2026-11-29",
+          "accion": "aprobado",
+          "nota": ""
+        }
+      ]
+    },
+    {
+      "id": "balsa-muisca",
+      "categoria": "historia",
+      "estado": "aprobado",
+      "intentos": 0,
+      "notas": "forma A; trazo vivo de 2 px",
+      "historial": [
+        {
+          "fecha": "2026-11-29",
+          "accion": "generado",
+          "nota": "aporte externo; normalizado a la spec (estilo en el svg raiz, currentColor) y optimizado con SVGO"
+        },
+        {
+          "fecha": "2026-11-29",
+          "accion": "aprobado",
+          "nota": ""
+        }
+      ]
+    },
+    {
+      "id": "estatuas-san-agustin",
+      "categoria": "historia",
+      "estado": "aprobado",
+      "intentos": 0,
+      "notas": "forma A; trazo vivo de 2 px",
+      "historial": [
+        {
+          "fecha": "2026-11-29",
+          "accion": "generado",
+          "nota": "aporte externo; normalizado a la spec (estilo en el svg raiz, currentColor) y optimizado con SVGO"
+        },
+        {
+          "fecha": "2026-11-29",
+          "accion": "aprobado",
+          "nota": ""
+        }
+      ]
+    },
+    {
+      "id": "monserrate",
+      "categoria": "urbano",
+      "estado": "aprobado",
+      "intentos": 0,
+      "notas": "forma A; trazo vivo de 2 px",
+      "historial": [
+        {
+          "fecha": "2026-11-29",
+          "accion": "generado",
+          "nota": "aporte externo; normalizado a la spec (estilo en el svg raiz, currentColor) y optimizado con SVGO"
+        },
+        {
+          "fecha": "2026-11-29",
+          "accion": "aprobado",
+          "nota": ""
+        }
+      ]
+    },
+    {
+      "id": "nairo-quintana",
+      "categoria": "deportes",
+      "estado": "aprobado",
+      "intentos": 0,
+      "notas": "forma B; trazo expandido a contorno (fill)",
+      "historial": [
+        {
+          "fecha": "2026-11-29",
+          "accion": "generado",
+          "nota": "aporte externo; normalizado a la spec (estilo en el svg raiz, currentColor) y optimizado con SVGO"
+        },
+        {
+          "fecha": "2026-11-29",
+          "accion": "aprobado",
+          "nota": ""
+        }
+      ]
+    },
+    {
+      "id": "shakira",
+      "categoria": "cultura",
+      "estado": "aprobado",
+      "intentos": 0,
+      "notas": "forma B; trazo expandido a contorno (fill)",
+      "historial": [
+        {
+          "fecha": "2026-11-29",
+          "accion": "generado",
+          "nota": "aporte externo; normalizado a la spec (estilo en el svg raiz, currentColor) y optimizado con SVGO; las dos cejas en trazo se convirtieron a contorno relleno"
+        },
+        {
+          "fecha": "2026-11-29",
+          "accion": "aprobado",
+          "nota": ""
         }
       ]
     }

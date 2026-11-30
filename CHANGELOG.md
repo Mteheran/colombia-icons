@@ -8,10 +8,25 @@ The three published packages (React, Angular, Blazor) share a single version.
 
 Every commit closes a minor version; major versions are cut only on request.
 
-## [Unreleased]
+## [0.35.0] - 2026-11-29
 
 ### Added
 
+- Symbols (naturaleza): `zarigueya`, `chiguiro`, `colibri-barbudito`.
+- Symbols (historia): `constitucion-politica`, `poporo-quimbaya`,
+  `balsa-muisca`, `estatuas-san-agustin` — the first pieces in this category.
+- Symbols (cultura): `shakira`, `betty-la-fea` — the contributed `betty-la-fea`
+  replaces the earlier draft that was rejected.
+- Symbols (deportes): `nairo-quintana`.
+- Symbols (urbano): `monserrate`.
+- These eleven contributed pieces were normalized to the symbols spec (style on
+  the root `<svg>`, `currentColor`, SVGO); the two live-stroke eyebrows in
+  `shakira` were converted to filled outlines to match the rest of the file.
+- Symbols (gastronomia): `grano-de-cafe`, drawn from scratch. Drafts of
+  `empanada`, `chocolo`, `arepa-de-huevo` and `camiseta-seleccion-colombia` are
+  kept as `rechazado`, and `tunjo-muisca` as `en-revision`; none of them shows
+  on the site. The symbols set now holds 28 approved pieces. No component
+  changes: symbols do not ship in the React, Angular or Blazor packages.
 - Symbols (naturaleza): `condor-perfil`, `jaguar-perfil`,
   `sabueso-fino-orejas-largas` — three more contributed pieces for the 64 × 64
   symbols set (Figma export, expanded outline). They arrived edge-to-edge on

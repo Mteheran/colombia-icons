@@ -27,6 +27,7 @@ export function SiteFooter({ t, total }: Props) {
           <span className="mono-label">{t.footerPackages}</span>
           <a href={PKG.react}>React · npm</a>
           <a href={PKG.angular}>Angular · npm</a>
+          <a href={PKG.svelte}>Svelte · npm</a>
           <a href={PKG.blazor}>Blazor · NuGet</a>
         </div>
       </div>

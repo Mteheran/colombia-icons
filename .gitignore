@@ -8,6 +8,7 @@ out-tsc/
 nupkg/
 *.user
 .angular/
+.svelte-kit/
 npm-debug.log*
 .env
 .env.local

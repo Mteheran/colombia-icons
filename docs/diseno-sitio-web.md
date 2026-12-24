@@ -15,7 +15,7 @@ existen y cómo extender la página sin romper la coherencia visual.
 
 Una **sola página** (single-page, scroll vertical) que:
 
-- Presenta la biblioteca y su instalación por framework (React / Angular / Blazor).
+- Presenta la biblioteca y su instalación por framework (React / Angular / Svelte / Blazor).
 - Deja explorar los ~174 iconos aprobados: buscar, filtrar por categoría,
   cambiar color y ver/descargar cada uno en SVG y PNG.
 - Muestra un demo móvil, la guía de diseño y cómo reportar issues.

@@ -7,7 +7,7 @@
  *   1. Que cada uno tenga su archivo en icons/svg/<categoria>/<id>.svg (no roto).
  *   2. Que no haya `id` duplicados en el manifest.
  *   3. Que no haya colisiones de PascalCase (romperían la generación, que usa el
- *      mismo nombre de archivo de componente en React y Blazor).
+ *      mismo nombre de archivo de componente en React, Blazor y Svelte).
  *   4. Que cada SVG aprobado parsee (tenga una etiqueta raíz <svg> válida).
  *
  * Sale con código 1 y lista todos los errores encontrados si algo falla.

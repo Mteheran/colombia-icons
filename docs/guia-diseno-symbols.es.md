@@ -241,7 +241,7 @@ Cambia el `color` a negro `#000000`, gris `#6B7280`, amarillo `#FCD116`, azul `#
    - **Rechazado, saltar** → queda `rechazado` para retomarlo después.
 4. **Prioridad: calidad sobre velocidad.** No se aprueban symbols en lote.
 
-> Por ahora el set symbols **no viaja en los paquetes** de React, Angular ni Blazor: se usa descargando el SVG o el PNG desde el sitio.
+> Por ahora el set symbols **no viaja en los paquetes** de React, Angular, Svelte ni Blazor: se usa descargando el SVG o el PNG desde el sitio.
 
 ---
 

@@ -4,9 +4,36 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-The three published packages (React, Angular, Blazor) share a single version.
+The published packages (React, Angular, Svelte, Blazor) share a single version.
 
 Every commit closes a minor version; major versions are cut only on request.
+
+## [0.36.0] - 2026-12-23
+
+### Added
+
+- Svelte package, `@mteherandev/colombia-icons-svelte`: one typed component per
+  icon for Svelte 5 and SvelteKit, with the same `size` and `color` props as
+  React, tree-shakeable and compatible with server-side rendering. Requested in
+  [#28](https://github.com/Mteheran/colombia-icons/issues/28).
+- Site: Svelte install command, usage snippets and npm link next to the other
+  frameworks.
+
+### Fixed
+
+- `size` now works on `clip`, `clip-vertical` and `lista-tareas` in React,
+  Angular and Blazor; it was silently ignored.
+- Angular examples in the READMEs and on the site use the real API
+  (`ColibriIcon`, `<ci-colibri />`) instead of a `<ci-icon name="…">` component
+  that does not exist, and the site demo shows Angular code in the Angular tab.
+- README examples use `Colibri` instead of `Condor`, which is not in the
+  packages.
+
+### Security
+
+- Blazor: `Microsoft.AspNetCore.Components.Web` goes from 10.0.0 to 10.0.16, so
+  the package no longer pulls in a version of `Microsoft.Extensions.Validation`
+  affected by a high-severity denial of service (CVE-2026-136568).
 
 ## [0.35.0] - 2026-11-29
 

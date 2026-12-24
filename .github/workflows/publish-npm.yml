@@ -1,6 +1,6 @@
 name: Publish npm packages
 
-# Publishes the React and Angular packages to npm.
+# Publishes the React, Angular and Svelte packages to npm.
 # Triggered by pushing a version tag (e.g. v0.2.0), which the /publicar-version
 # skill creates. Requires the NPM_TOKEN secret (a granular/automation token with
 # publish access to the @mteherandev scope).
@@ -33,6 +33,7 @@ jobs:
 
       - run: npm run build --workspace @mteherandev/colombia-icons-react
       - run: npm run build --workspace @mteherandev/colombia-icons-angular
+      - run: npm run build --workspace @mteherandev/colombia-icons-svelte
 
       # Fail early if the tag and the package version disagree.
       - name: Verify tag matches package version
@@ -54,5 +55,12 @@ jobs:
       # ng-packagr writes the publishable package (with its own package.json) to dist.
       - name: Publish Angular
         run: npm publish ./packages/angular/dist --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      # Last on purpose: its first publish creates a new package in the scope, and
+      # a token limited to the existing packages must not block the other two.
+      - name: Publish Svelte
+        run: npm publish --workspace @mteherandev/colombia-icons-svelte --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

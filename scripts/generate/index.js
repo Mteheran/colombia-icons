@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Genera los componentes de los paquetes React y Angular a partir de los SVG
+ * Genera los componentes de los paquetes React, Angular, Blazor y Svelte a partir de los SVG
  * aprobados en icons/svg/ (fuente única de verdad, ver CLAUDE.md §7).
  *
  * - Lee icons/manifest.json y toma solo los íconos con estado "aprobado".
@@ -19,6 +19,7 @@ const MANIFEST = path.join(ROOT, 'icons', 'manifest.json');
 const REACT_SRC = path.join(ROOT, 'packages', 'react', 'src');
 const ANGULAR_SRC = path.join(ROOT, 'packages', 'angular', 'src');
 const BLAZOR_DIR = path.join(ROOT, 'packages', 'blazor');
+const SVELTE_SRC = path.join(ROOT, 'packages', 'svelte', 'src', 'lib');
 
 /** kebab-case → PascalCase (`circle-check` → `CircleCheck`). */
 function toPascalCase(id) {
@@ -64,6 +65,19 @@ function compactInner(inner) {
     .trim();
 }
 
+/**
+ * Garantiza width/height en el <svg> raíz. Algunos SVG fuente solo traen
+ * viewBox; sin estos atributos las plantillas no tendrían dónde enlazar `size`.
+ */
+function ensureSize(attrs) {
+  const missing = ['width', 'height']
+    .filter((name) => !attrs.some(([n]) => n === name))
+    .map((name) => [name, '24']);
+  if (missing.length === 0) return attrs;
+  const at = attrs.findIndex(([n]) => n === 'xmlns') + 1;
+  return [...attrs.slice(0, at), ...missing, ...attrs.slice(at)];
+}
+
 function loadApprovedIcons() {
   const manifest = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'));
   const icons = (manifest.icons || []).filter((i) => i.estado === 'aprobado');
@@ -79,7 +93,7 @@ function loadApprovedIcons() {
         id: i.id,
         categoria: i.categoria,
         pascal: toPascalCase(i.id),
-        attrs,
+        attrs: ensureSize(attrs),
         inner: compactInner(inner),
       };
     })
@@ -279,6 +293,69 @@ function generateBlazor(icons) {
   }
 }
 
+/* --------------------------------------------------------------- Svelte ---- */
+
+function svelteSvg(attrs, inner) {
+  // Reconstruye el <svg> raíz para un componente .svelte, preservando los
+  // atributos fuente salvo width/height (→ {size}). style:color va aparte de
+  // {...props} para que un `style` del consumidor no borre el color.
+  const parts = attrs.map(([name, value]) =>
+    name === 'width' || name === 'height'
+      ? `${name}={size}`
+      : `${name}="${value}"`
+  );
+  parts.push('{...props}', 'style:color');
+  return `<svg ${parts.join(' ')}>${inner}</svg>`;
+}
+
+function svelteComponent(icon) {
+  return `<script lang="ts">
+  import type { IconProps } from '../types.js';
+
+  let { size = 24, color = 'currentColor', ...props }: IconProps = $props();
+</script>
+
+${svelteSvg(icon.attrs, icon.inner)}
+`;
+}
+
+function generateSvelte(icons) {
+  const iconsDir = path.join(SVELTE_SRC, 'icons');
+  fs.rmSync(iconsDir, { recursive: true, force: true });
+  fs.mkdirSync(iconsDir, { recursive: true });
+
+  for (const icon of icons) {
+    fs.writeFileSync(
+      path.join(iconsDir, `${icon.pascal}.svelte`),
+      svelteComponent(icon),
+      'utf8'
+    );
+  }
+
+  fs.writeFileSync(
+    path.join(SVELTE_SRC, 'types.ts'),
+    `import type { SVGAttributes } from 'svelte/elements';
+
+export interface IconProps extends SVGAttributes<SVGSVGElement> {
+  /** Ancho y alto del ícono en px (o cualquier unidad CSS). Default: 24. */
+  size?: number | string;
+  /** Color del trazo/relleno. Default: 'currentColor' (hereda del texto). */
+  color?: string;
+}
+`,
+    'utf8'
+  );
+
+  const exports = icons
+    .map((i) => `export { default as ${i.pascal} } from './icons/${i.pascal}.svelte';`)
+    .join('\n');
+  fs.writeFileSync(
+    path.join(SVELTE_SRC, 'index.ts'),
+    `export type { IconProps } from './types.js';\n${exports}\n`,
+    'utf8'
+  );
+}
+
 /* ----------------------------------------------------------------- main ---- */
 
 function main() {
@@ -286,8 +363,9 @@ function main() {
   generateReact(icons);
   generateAngular(icons);
   generateBlazor(icons);
+  generateSvelte(icons);
   console.log(
-    `Generados ${icons.length} íconos aprobados → React (packages/react/src) + Angular (packages/angular/src) + Blazor (packages/blazor/Icons).`
+    `Generados ${icons.length} íconos aprobados → React (packages/react/src) + Angular (packages/angular/src) + Blazor (packages/blazor/Icons) + Svelte (packages/svelte/src/lib).`
   );
 }
 

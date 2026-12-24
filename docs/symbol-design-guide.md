@@ -241,7 +241,7 @@ Switch `color` to black `#000000`, gray `#6B7280`, yellow `#FCD116`, blue `#0038
    - **Rejected, skip** → stays `rechazado` to be picked up later.
 4. **Quality over speed.** Symbols are never approved in batches.
 
-> For now the symbols set **does not ship in the packages** for React, Angular or Blazor: you use it by downloading the SVG or PNG from the site.
+> For now the symbols set **does not ship in the packages** for React, Angular, Svelte or Blazor: you use it by downloading the SVG or PNG from the site.
 
 ---
 

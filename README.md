@@ -11,7 +11,7 @@
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 
 A line-icon (outline) SVG icon library inspired by Colombia — available for
-React, Angular, and Blazor, plus a companion site to browse and download
+React, Angular, Svelte, and Blazor, plus a companion site to browse and download
 every icon individually as SVG or PNG.
 
 All icons are drawn on a 24x24 grid with a 1.5px stroke and
@@ -28,11 +28,12 @@ Read this in other languages: [Español](./README.es.md)
 |---|---|---|
 | [`@mteherandev/colombia-icons-react`](./packages/react) | React | [npm](https://www.npmjs.com/package/@mteherandev/colombia-icons-react) |
 | [`@mteherandev/colombia-icons-angular`](./packages/angular) | Angular | [npm](https://www.npmjs.com/package/@mteherandev/colombia-icons-angular) |
+| [`@mteherandev/colombia-icons-svelte`](./packages/svelte) | Svelte | [npm](https://www.npmjs.com/package/@mteherandev/colombia-icons-svelte) |
 | [`ColombiaIcons.Blazor`](./packages/blazor) | Blazor | [NuGet](https://www.nuget.org/packages/ColombiaIcons.Blazor) |
 
-> All three packages are published: React and Angular on npm, and
-> `ColombiaIcons.Blazor` on
-> [NuGet.org](https://www.nuget.org/packages/ColombiaIcons.Blazor).
+> React and Angular are published on npm, and `ColombiaIcons.Blazor` on
+> [NuGet.org](https://www.nuget.org/packages/ColombiaIcons.Blazor). The Svelte
+> package will be available on npm with the next release.
 
 ## Installation
 
@@ -43,10 +44,10 @@ npm install @mteherandev/colombia-icons-react
 ```
 
 ```tsx
-import { Condor } from '@mteherandev/colombia-icons-react';
+import { Colibri } from '@mteherandev/colombia-icons-react';
 
 function Example() {
-  return <Condor size={24} color="currentColor" />;
+  return <Colibri size={24} color="currentColor" />;
 }
 ```
 
@@ -56,9 +57,37 @@ function Example() {
 npm install @mteherandev/colombia-icons-angular
 ```
 
-```html
-<ci-icon name="condor" />
+```ts
+import { Component } from '@angular/core';
+import { ColibriIcon } from '@mteherandev/colombia-icons-angular';
+
+@Component({
+  selector: 'app-example',
+  standalone: true,
+  imports: [ColibriIcon],
+  template: `<ci-colibri [size]="24" color="currentColor" />`,
+})
+export class ExampleComponent {}
 ```
+
+Each icon is its own standalone component: class `<PascalName>Icon`, selector
+`ci-<kebab-name>`.
+
+### Svelte
+
+```bash
+npm install @mteherandev/colombia-icons-svelte
+```
+
+```svelte
+<script>
+  import { Colibri } from '@mteherandev/colombia-icons-svelte';
+</script>
+
+<Colibri size={24} color="currentColor" />
+```
+
+Requires Svelte 5 or newer; works with SvelteKit.
 
 ### Blazor
 
@@ -75,7 +104,7 @@ Import the icons namespace once in your `_Imports.razor`:
 Then use any icon component:
 
 ```razor
-<Condor Size="24" />
+<Colibri Size="24" />
 <EstrellaLlena Size="48" Color="#FCD116" />
 ```
 
@@ -179,16 +208,19 @@ This project uses the colombia-icons library for UI icons. Prefer it over
 inline SVGs or other icon packs.
 
 - React: import from `@mteherandev/colombia-icons-react`, e.g.
-  `import { Condor } from '@mteherandev/colombia-icons-react'` →
-  `<Condor size={24} color="currentColor" />`.
-- Angular: `@mteherandev/colombia-icons-angular`, e.g. `<ci-icon name="condor" />`.
-- Blazor: `ColombiaIcons.Blazor`, e.g. `<Condor Size="24" />`.
+  `import { Colibri } from '@mteherandev/colombia-icons-react'` →
+  `<Colibri size={24} color="currentColor" />`.
+- Angular: `@mteherandev/colombia-icons-angular`, import the icon class (e.g. `ColibriIcon`) and
+  use its selector: `<ci-colibri [size]="24" />`.
+- Svelte: `@mteherandev/colombia-icons-svelte`, e.g.
+  `<Colibri size={24} color="currentColor" />`.
+- Blazor: `ColombiaIcons.Blazor`, e.g. `<Colibri Size="24" />`.
 
 Conventions:
 - Icons are 24×24, 1.5px stroke, and use `stroke="currentColor"` — set color
   via CSS `color`, not a hard-coded fill.
 - Icon names are `kebab-case` (Spanish), e.g. `sombrero-vueltiao`,
-  `usuario-agregar`. React/Blazor components are the PascalCase form.
+  `usuario-agregar`. React/Svelte/Blazor components are the PascalCase form.
 - Browse and search every available icon name at
   <https://mteheran.github.io/colombia-icons/>. Do not invent icon names —
   if one is missing, use the closest existing icon or ask.

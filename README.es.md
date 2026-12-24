@@ -11,7 +11,7 @@
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 
 Librería de íconos line-icon (outline) inspirada en Colombia — disponible
-para React, Angular y Blazor, más un sitio web para explorar y descargar
+para React, Angular, Svelte y Blazor, más un sitio web para explorar y descargar
 cada ícono individualmente en SVG o PNG.
 
 Todos los íconos están dibujados sobre una grilla de 24x24 con stroke de
@@ -28,11 +28,12 @@ Read this in other languages: [English](./README.md)
 |---|---|---|
 | [`@mteherandev/colombia-icons-react`](./packages/react) | React | [npm](https://www.npmjs.com/package/@mteherandev/colombia-icons-react) |
 | [`@mteherandev/colombia-icons-angular`](./packages/angular) | Angular | [npm](https://www.npmjs.com/package/@mteherandev/colombia-icons-angular) |
+| [`@mteherandev/colombia-icons-svelte`](./packages/svelte) | Svelte | [npm](https://www.npmjs.com/package/@mteherandev/colombia-icons-svelte) |
 | [`ColombiaIcons.Blazor`](./packages/blazor) | Blazor | [NuGet](https://www.nuget.org/packages/ColombiaIcons.Blazor) |
 
-> Los tres paquetes están publicados: React y Angular en npm, y
-> `ColombiaIcons.Blazor` en
-> [NuGet.org](https://www.nuget.org/packages/ColombiaIcons.Blazor).
+> React y Angular están publicados en npm, y `ColombiaIcons.Blazor` en
+> [NuGet.org](https://www.nuget.org/packages/ColombiaIcons.Blazor). El paquete de
+> Svelte estará disponible en npm con la próxima versión.
 
 ## Instalación
 
@@ -43,10 +44,10 @@ npm install @mteherandev/colombia-icons-react
 ```
 
 ```tsx
-import { Condor } from '@mteherandev/colombia-icons-react';
+import { Colibri } from '@mteherandev/colombia-icons-react';
 
 function Ejemplo() {
-  return <Condor size={24} color="currentColor" />;
+  return <Colibri size={24} color="currentColor" />;
 }
 ```
 
@@ -56,9 +57,37 @@ function Ejemplo() {
 npm install @mteherandev/colombia-icons-angular
 ```
 
-```html
-<ci-icon name="condor" />
+```ts
+import { Component } from '@angular/core';
+import { ColibriIcon } from '@mteherandev/colombia-icons-angular';
+
+@Component({
+  selector: 'app-ejemplo',
+  standalone: true,
+  imports: [ColibriIcon],
+  template: `<ci-colibri [size]="24" color="currentColor" />`,
+})
+export class EjemploComponent {}
 ```
+
+Cada ícono es su propio componente standalone: clase `<NombrePascal>Icon`,
+selector `ci-<nombre-kebab>`.
+
+### Svelte
+
+```bash
+npm install @mteherandev/colombia-icons-svelte
+```
+
+```svelte
+<script>
+  import { Colibri } from '@mteherandev/colombia-icons-svelte';
+</script>
+
+<Colibri size={24} color="currentColor" />
+```
+
+Requiere Svelte 5 o superior; funciona con SvelteKit.
 
 ### Blazor
 
@@ -75,7 +104,7 @@ Importá el namespace de los íconos una vez en tu `_Imports.razor`:
 Después usá cualquier componente de ícono:
 
 ```razor
-<Condor Size="24" />
+<Colibri Size="24" />
 <EstrellaLlena Size="48" Color="#FCD116" />
 ```
 
@@ -180,16 +209,19 @@ Este proyecto usa la librería colombia-icons para los íconos de UI. Prefiérel
 sobre SVG en línea u otras librerías de íconos.
 
 - React: importa desde `@mteherandev/colombia-icons-react`, ej.
-  `import { Condor } from '@mteherandev/colombia-icons-react'` →
-  `<Condor size={24} color="currentColor" />`.
-- Angular: `@mteherandev/colombia-icons-angular`, ej. `<ci-icon name="condor" />`.
-- Blazor: `ColombiaIcons.Blazor`, ej. `<Condor Size="24" />`.
+  `import { Colibri } from '@mteherandev/colombia-icons-react'` →
+  `<Colibri size={24} color="currentColor" />`.
+- Angular: `@mteherandev/colombia-icons-angular`, importa la clase del ícono (ej. `ColibriIcon`)
+  y usa su selector: `<ci-colibri [size]="24" />`.
+- Svelte: `@mteherandev/colombia-icons-svelte`, ej.
+  `<Colibri size={24} color="currentColor" />`.
+- Blazor: `ColombiaIcons.Blazor`, ej. `<Colibri Size="24" />`.
 
 Convenciones:
 - Los íconos son 24×24, stroke de 1.5px y usan `stroke="currentColor"` — define
   el color con `color` de CSS, no con un fill fijo.
 - Los nombres de ícono son `kebab-case` (en español), ej. `sombrero-vueltiao`,
-  `usuario-agregar`. Los componentes React/Blazor son su forma PascalCase.
+  `usuario-agregar`. Los componentes React/Svelte/Blazor son su forma PascalCase.
 - Explora y busca cada nombre de ícono disponible en
   <https://mteheran.github.io/colombia-icons/>. No inventes nombres de íconos —
   si falta alguno, usa el ícono existente más cercano o pregunta.

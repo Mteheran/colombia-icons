@@ -7,6 +7,7 @@ export const REPO_SITE = `${REPO}/tree/main/apps/site`
 export const PKG = {
   react: 'https://www.npmjs.com/package/@mteherandev/colombia-icons-react',
   angular: 'https://www.npmjs.com/package/@mteherandev/colombia-icons-angular',
+  svelte: 'https://www.npmjs.com/package/@mteherandev/colombia-icons-svelte',
   blazor: 'https://www.nuget.org/packages/ColombiaIcons.Blazor',
 }
 

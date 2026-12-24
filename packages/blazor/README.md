@@ -10,7 +10,7 @@ Every icon is a 24×24 SVG drawn with a 1.5px stroke and `stroke="currentColor"`
 color from CSS and scales cleanly at any size. The set spans generic UI icons plus Colombian
 nature, culture, gastronomy, and sports.
 
-Each icon is a strongly-typed Razor component (`<Condor />`, `<Check />`, `<Arepa />`), packaged as
+Each icon is a strongly-typed Razor component (`<Colibri />`, `<Check />`, `<Arepa />`), packaged as
 a Razor Class Library targeting **.NET 10** — no JavaScript, no runtime dependencies beyond
 `Microsoft.AspNetCore.Components.Web`.
 

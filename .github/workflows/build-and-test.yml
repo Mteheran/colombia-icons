@@ -1,8 +1,8 @@
 name: Build and test
 
 # CI on every push / PR (see CLAUDE.md §8): validates the icon source of truth,
-# regenerates the components, and builds the three packages (React, Angular and
-# the Blazor NuGet package). No secrets, no publishing — that lives in
+# regenerates the components, and builds the four packages (React, Angular,
+# Svelte and the Blazor NuGet package). No secrets, no publishing — that lives in
 # publish-npm.yml / publish-nuget.yml, triggered by tags.
 
 on:
@@ -57,6 +57,11 @@ jobs:
 
       - name: Build Angular
         run: npm run build --workspace @mteherandev/colombia-icons-angular
+
+      - name: Build Svelte
+        run: |
+          npm run check --workspace @mteherandev/colombia-icons-svelte
+          npm run build --workspace @mteherandev/colombia-icons-svelte
 
       - name: Build Blazor (NuGet)
         run: dotnet build packages/blazor/ColombiaIcons.Blazor.csproj -c Release

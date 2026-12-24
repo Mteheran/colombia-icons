@@ -2,9 +2,9 @@
 ## 1. Resumen del proyecto
 
 **Nombre del repo:** `colombia-icons`
-**Descripción:** Librería de íconos line-icon (outline, minimalista) inspirada en Colombia, distribuible como paquete para React, Angular y Blazor, más una base de íconos genéricos de UI reutilizables en cualquier proyecto.
+**Descripción:** Librería de íconos line-icon (outline, minimalista) inspirada en Colombia, distribuible como paquete para React, Angular, Svelte y Blazor, más una base de íconos genéricos de UI reutilizables en cualquier proyecto.
 
-**Objetivo v1.0:** Publicar 3 paquetes instalables (npm x2, NuGet x1) generados desde una única fuente de verdad en SVG.
+**Objetivo v1.0:** Publicar 4 paquetes instalables (npm x3, NuGet x1) generados desde una única fuente de verdad en SVG.
 
 ---
 
@@ -26,6 +26,7 @@ colombia-icons/
 ├── packages/
 │   ├── react/          → npm: @mteherandev/colombia-icons-react
 │   ├── angular/         → npm: @mteherandev/colombia-icons-angular
+│   ├── svelte/          → npm: @mteherandev/colombia-icons-svelte
 │   ├── blazor/          → NuGet: ColombiaIcons.Blazor
 │   └── web-components/  → (opcional, fase 2) <ci-icon name="condor" />
 │
@@ -107,8 +108,13 @@ guardar, eliminar, cancelar, cerrar, estrella, estrella-llena, archivo, carpeta,
 
 ### Angular — `@mteherandev/colombia-icons-angular`
 - Librería generada con `ng-packagr`
-- Componente único `<ci-icon name="condor">` con input `name`, o componentes individuales (decidir según preferencia de DX)
+- Un componente standalone por ícono: clase `<NombrePascal>Icon`, selector `ci-<nombre-kebab>` (ej. `<ci-colibri [size]="24" />`)
 - Compatible con Angular standalone components
+
+### Svelte — `@mteherandev/colombia-icons-svelte`
+- Un componente `.svelte` por ícono (ej. `<Colibri size={24} color="currentColor" />`), solo Svelte 5 (`$props()`)
+- Props: `size`, `color`, resto de atributos SVG
+- Build con `@sveltejs/package` 3 (la 4 exige Node 24.22+)
 
 ### Blazor — `ColombiaIcons.Blazor`
 - Un componente `.razor` por ícono (ej. `<Condor Size="24" />`)
@@ -125,8 +131,8 @@ guardar, eliminar, cancelar, cerrar, estrella, estrella-llena, archivo, carpeta,
 **Stack técnico:** Vite + React, reutilizando los componentes de `@mteherandev/colombia-icons-react` para renderizar la galería (dogfooding del propio paquete). Compila a `apps/site/dist/index.html` + assets estáticos, listos para publicar en cualquier hosting estático (GitHub Pages, Vercel, Netlify) — el despliegue real queda fuera del alcance de v1.0 y se configura más adelante.
 
 **Contenido:**
-- Hero / introducción del proyecto, con link a los 3 paquetes
-- Instrucciones de instalación por framework (React / Angular / Blazor), alineadas con la sección 5
+- Hero / introducción del proyecto, con link a los 4 paquetes
+- Instrucciones de instalación por framework (React / Angular / Svelte / Blazor), alineadas con la sección 5
 - Buscador de íconos por nombre: filtra la galería en vivo (client-side, sin backend), independiente del filtro por categoría
 - Galería de íconos navegable por categoría (naturaleza, cultura, gastronomía, mapas, urbano, historia, deportes, genéricos)
 - Cada ícono en la galería: preview renderizado + selector de color + botón "Descargar SVG" + botón "Descargar PNG"
@@ -145,7 +151,7 @@ guardar, eliminar, cancelar, cerrar, estrella, estrella-llena, archivo, carpeta,
 Un script Node.js (`scripts/generate/index.js`) que:
 1. Lee todos los `.svg` de `icons/svg/**`
 2. Optimiza cada uno con SVGO
-3. Genera el componente equivalente para React, Angular y Blazor a partir de una plantilla por framework
+3. Genera el componente equivalente para React, Angular, Svelte y Blazor a partir de una plantilla por framework
 4. Actualiza el archivo de exports/index de cada paquete automáticamente
 5. Corre en CI antes de cada build, para garantizar que los paquetes nunca queden desincronizados de `icons/svg/`
 
@@ -153,8 +159,8 @@ Un script Node.js (`scripts/generate/index.js`) que:
 
 ## 8. CI/CD (GitHub Actions)
 
-- **`build-and-test.yml`**: en cada push/PR — corre generación, build de los 3 paquetes, valida que no haya SVGs rotos o duplicados.
-- **`publish-npm.yml`**: en push de tag (ej. `v1.0.0`) — build + publish a npm de `react` y `angular` bajo el scope `@mteherandev`.
+- **`build-and-test.yml`**: en cada push/PR — corre generación, build de los 4 paquetes, valida que no haya SVGs rotos o duplicados.
+- **`publish-npm.yml`**: en push de tag (ej. `v1.0.0`) — build + publish a npm de `react`, `angular` y `svelte` bajo el scope `@mteherandev`.
 - **`publish-nuget.yml`**: en push de tag — build + publish del paquete `ColombiaIcons.Blazor` a NuGet.org.
 
 **Nota de credenciales:** los workflows quedan documentados y listos, pero el publish real requiere `NPM_TOKEN` y `NUGET_API_KEY` configurados como secrets del repo — esto se deja como tarea pendiente de configurar manualmente antes del primer release.
@@ -164,7 +170,7 @@ Un script Node.js (`scripts/generate/index.js`) que:
 ## 9. Licencia y versionado
 
 - **Licencia:** MIT (ajustable)
-- **Versionado:** Semantic Versioning (semver), sincronizado entre los 3 paquetes (misma versión para los 3 aunque se publiquen por separado)
+- **Versionado:** Semantic Versioning (semver), sincronizado entre los 4 paquetes (misma versión para los 4 aunque se publiquen por separado)
 
 ---
 
@@ -205,7 +211,7 @@ Prioridad: **calidad sobre velocidad**. No se generan íconos en lote sin revisi
 4. Claude Code **nunca avanza automáticamente** al siguiente ícono sin una aprobación explícita tuya.
 5. `README.md` y `README.es.md` se actualizan ícono por ícono, nunca en lote — quedan sincronizados entre sí en todo momento.
 6. Al final de cada categoría, Claude Code te muestra un resumen (aprobados / rechazados / pendientes) antes de pasar a la siguiente categoría.
-7. Solo cuando **todos** los íconos de `icons/svg/` estén `aprobado`, se ejecuta el script de generación de los 3 paquetes (sección 7) y se completa la implementación real de `apps/site`. Esto evita regenerar componentes o la galería con íconos a medio revisar.
+7. Solo cuando **todos** los íconos de `icons/svg/` estén `aprobado`, se ejecuta el script de generación de los 4 paquetes (sección 7) y se completa la implementación real de `apps/site`. Esto evita regenerar componentes o la galería con íconos a medio revisar.
 
 ---
 
@@ -215,7 +221,7 @@ Copia y pega esto como primer mensaje en Claude Code, dentro del repo ya clonado
 
 ```
 Vas a ayudarme a construir el proyecto "colombia-icons", una librería de íconos
-line-icon inspirada en Colombia, distribuible para React, Angular y Blazor.
+line-icon inspirada en Colombia, distribuible para React, Angular, Svelte y Blazor.
 
 Todo el contexto completo del proyecto (arquitectura, specs técnicas, lista de
 íconos, empaquetado, CI/CD y criterios de aceptación) está en el archivo
@@ -272,11 +278,12 @@ crear en el paso 1, para que yo la apruebe primero.
 ## 13. Criterios de aceptación v1.0
 
 - [ ] Los ~93 SVG fuente están creados, optimizados y siguen la spec de la sección 3
-- [ ] El script de generación produce correctamente los 3 paquetes sin intervención manual
+- [ ] El script de generación produce correctamente los 4 paquetes sin intervención manual
 - [ ] `npm install @mteherandev/colombia-icons-react` funciona en un proyecto React de prueba
 - [ ] `npm install @mteherandev/colombia-icons-angular` funciona en un proyecto Angular de prueba
+- [ ] `npm install @mteherandev/colombia-icons-svelte` funciona en un proyecto SvelteKit de prueba
 - [ ] El paquete Blazor se instala y renderiza correctamente en un proyecto de prueba
 - [ ] CI corre build+test en cada PR sin fallos
-- [ ] `README.md` (inglés) y `README.es.md` (español) están sincronizados, documentan instalación/uso para los 3 frameworks, y listan los ~93 íconos finales de v1.0
+- [ ] `README.md` (inglés) y `README.es.md` (español) están sincronizados, documentan instalación/uso para los 4 frameworks, y listan los ~93 íconos finales de v1.0
 - [ ] `apps/site` compila a un `index.html` estático que muestra la galería completa de íconos por categoría, permite buscarlos por nombre, y permite descargar cada uno en SVG y PNG, en cualquiera de los 5 colores soportados (negro, gris, amarillo, azul, rojo)
 - [ ] Cada tarea grande (scaffolding, script de generación, CI/CD, `apps/site`) tiene su `plan.md` y `resultado.md` en `logs/`, y cada ícono en `icons/manifest.json` tiene su `historial` completo

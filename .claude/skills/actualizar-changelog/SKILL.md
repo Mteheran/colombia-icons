@@ -16,7 +16,7 @@ cambio, nunca en un commit aparte.
 - **El major solo sube si el usuario lo pide explícitamente** ("hagamos un
   major", "esto es la 1.0"). Nunca lo decidas por tu cuenta, ni siquiera
   ante un breaking change — proponelo y esperá la respuesta.
-- **Las tres librerías comparten versión** (React, Angular, Blazor), aunque
+- **Las cuatro librerías comparten versión** (React, Angular, Svelte, Blazor), aunque
   se publiquen por separado.
 - No uses la sección `[Unreleased]`. Cada cambio nace ya versionado y
   fechado.
@@ -75,6 +75,7 @@ cambio, nunca en un commit aparte.
    - `package.json` (raíz)
    - `packages/react/package.json`
    - `packages/angular/package.json`
+   - `packages/svelte/package.json`
    - `packages/blazor/*.csproj` → `<Version>`
 
    `apps/site/package.json` queda en `0.0.0` — es una app privada, no se
@@ -100,7 +101,7 @@ cambio, nunca en un commit aparte.
    npm run generate
    ```
 
-   Reescribe los componentes de React, Angular y Blazor. Verificá que quede
+   Reescribe los componentes de React, Angular, Svelte y Blazor. Verificá que quede
    idempotente — tras stagear, `git status --porcelain -- packages` no debe
    reportar nada nuevo. Si `npm run generate` no produce cambios, no había
    nada que regenerar y seguís normal.

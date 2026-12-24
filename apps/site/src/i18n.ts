@@ -120,7 +120,7 @@ export const T: Record<Lang, Copy> = {
     issuesP: 'Todo pasa por los issues del repositorio. Cuatro pasos y queda registrado con el contexto suficiente para trabajarlo.',
     ctaBug: 'Reportar un error',
     ctaIcon: 'Proponer un icono',
-    footerP: 'Iconos de línea inspirados en Colombia para React, Angular y Blazor. MIT.',
+    footerP: 'Iconos de línea inspirados en Colombia para React, Angular, Svelte y Blazor. MIT.',
     footerProject: 'Proyecto',
     footerPackages: 'Paquetes',
     themeToDark: 'Cambiar a modo oscuro',
@@ -169,7 +169,7 @@ export const T: Record<Lang, Copy> = {
     issuesP: 'Everything goes through the repository issues. Four steps and it lands with enough context to work on.',
     ctaBug: 'Report a bug',
     ctaIcon: 'Propose an icon',
-    footerP: 'Line icons inspired by Colombia for React, Angular and Blazor. MIT.',
+    footerP: 'Line icons inspired by Colombia for React, Angular, Svelte and Blazor. MIT.',
     footerProject: 'Project',
     footerPackages: 'Packages',
     themeToDark: 'Switch to dark mode',
@@ -218,7 +218,7 @@ export const T: Record<Lang, Copy> = {
     issuesP: 'Tudo passa pelos issues do repositório. Quatro passos e fica registrado com contexto suficiente para trabalhar.',
     ctaBug: 'Reportar um erro',
     ctaIcon: 'Propor um ícone',
-    footerP: 'Ícones de linha inspirados na Colômbia para React, Angular e Blazor. MIT.',
+    footerP: 'Ícones de linha inspirados na Colômbia para React, Angular, Svelte e Blazor. MIT.',
     footerProject: 'Projeto',
     footerPackages: 'Pacotes',
     themeToDark: 'Mudar para modo escuro',
@@ -254,7 +254,7 @@ export const SET_INFO: Record<Lang, Record<IconSet, SetInfo>> = {
       label: 'Iconos',
       badge: '24 px',
       title: 'Set estándar · 24 × 24',
-      body: 'El set base, y el que viaja en los paquetes de React, Angular y Blazor. Se dibuja en un lienzo de 24 × 24 px con un único grosor de trazo de 1.5 px, dentro de un área segura de ~20 × 20 (2 px de aire por lado). Sin relleno y con stroke="currentColor", para que herede el color del CSS del proyecto. Terminaciones y uniones redondeadas, y tamaño percibido constante entre iconos.',
+      body: 'El set base, y el que viaja en los paquetes de React, Angular, Svelte y Blazor. Se dibuja en un lienzo de 24 × 24 px con un único grosor de trazo de 1.5 px, dentro de un área segura de ~20 × 20 (2 px de aire por lado). Sin relleno y con stroke="currentColor", para que herede el color del CSS del proyecto. Terminaciones y uniones redondeadas, y tamaño percibido constante entre iconos.',
       specs: [
         ['Grid', '24 × 24'],
         ['Trazo', '1.5 px'],
@@ -275,7 +275,7 @@ export const SET_INFO: Record<Lang, Record<IconSet, SetInfo>> = {
         ['Uso', 'Descarga SVG · PNG'],
       ],
       cta: 'Leer la guía del set grande',
-      note: 'Este set todavía no se publica en los paquetes de React, Angular ni Blazor. Se usa descargando el SVG o el PNG y colocándolo en tu proyecto.',
+      note: 'Este set todavía no se publica en los paquetes de React, Angular, Svelte ni Blazor. Se usa descargando el SVG o el PNG y colocándolo en tu proyecto.',
     },
     symbols: {
       label: 'Symbols',
@@ -289,7 +289,7 @@ export const SET_INFO: Record<Lang, Record<IconSet, SetInfo>> = {
         ['Uso', 'Descarga SVG · PNG'],
       ],
       cta: 'Leer la guía de symbols',
-      note: 'Los symbols no viajan en los paquetes de React, Angular ni Blazor: son piezas para diapositivas, infografías y piezas gráficas. Se usan descargando el SVG o el PNG.',
+      note: 'Los symbols no viajan en los paquetes de React, Angular, Svelte ni Blazor: son piezas para diapositivas, infografías y piezas gráficas. Se usan descargando el SVG o el PNG.',
     },
   },
   en: {
@@ -297,7 +297,7 @@ export const SET_INFO: Record<Lang, Record<IconSet, SetInfo>> = {
       label: 'Icons',
       badge: '24 px',
       title: 'Standard set · 24 × 24',
-      body: 'The base set, and the one that ships in the React, Angular and Blazor packages. Drawn on a 24 × 24 px canvas with a single 1.5 px stroke weight, inside a ~20 × 20 safe area (2 px of air per side). No fill and stroke="currentColor", so it inherits color from the consumer CSS. Rounded caps and joins, and a consistent perceived size across icons.',
+      body: 'The base set, and the one that ships in the React, Angular, Svelte and Blazor packages. Drawn on a 24 × 24 px canvas with a single 1.5 px stroke weight, inside a ~20 × 20 safe area (2 px of air per side). No fill and stroke="currentColor", so it inherits color from the consumer CSS. Rounded caps and joins, and a consistent perceived size across icons.',
       specs: [
         ['Grid', '24 × 24'],
         ['Stroke', '1.5 px'],
@@ -318,7 +318,7 @@ export const SET_INFO: Record<Lang, Record<IconSet, SetInfo>> = {
         ['Use', 'SVG · PNG download'],
       ],
       cta: 'Read the large set guide',
-      note: 'This set is not published in the React, Angular or Blazor packages yet. You use it by downloading the SVG or PNG and dropping it into your project.',
+      note: 'This set is not published in the React, Angular, Svelte or Blazor packages yet. You use it by downloading the SVG or PNG and dropping it into your project.',
     },
     symbols: {
       label: 'Symbols',
@@ -332,7 +332,7 @@ export const SET_INFO: Record<Lang, Record<IconSet, SetInfo>> = {
         ['Use', 'SVG · PNG download'],
       ],
       cta: 'Read the symbols guide',
-      note: 'Symbols do not ship in the React, Angular or Blazor packages: they are pieces for slides, infographics and graphic work. You use them by downloading the SVG or the PNG.',
+      note: 'Symbols do not ship in the React, Angular, Svelte or Blazor packages: they are pieces for slides, infographics and graphic work. You use them by downloading the SVG or the PNG.',
     },
   },
   pt: {
@@ -340,7 +340,7 @@ export const SET_INFO: Record<Lang, Record<IconSet, SetInfo>> = {
       label: 'Ícones',
       badge: '24 px',
       title: 'Conjunto padrão · 24 × 24',
-      body: 'O conjunto base, e o que viaja nos pacotes de React, Angular e Blazor. Desenhado num canvas de 24 × 24 px com uma única espessura de traço de 1,5 px, dentro de uma área segura de ~20 × 20 (2 px de ar por lado). Sem preenchimento e com stroke="currentColor", para herdar a cor do CSS do projeto. Terminações e junções arredondadas, e tamanho percebido constante entre ícones.',
+      body: 'O conjunto base, e o que viaja nos pacotes de React, Angular, Svelte e Blazor. Desenhado num canvas de 24 × 24 px com uma única espessura de traço de 1,5 px, dentro de uma área segura de ~20 × 20 (2 px de ar por lado). Sem preenchimento e com stroke="currentColor", para herdar a cor do CSS do projeto. Terminações e junções arredondadas, e tamanho percebido constante entre ícones.',
       specs: [
         ['Grid', '24 × 24'],
         ['Traço', '1,5 px'],
@@ -361,7 +361,7 @@ export const SET_INFO: Record<Lang, Record<IconSet, SetInfo>> = {
         ['Uso', 'Download SVG · PNG'],
       ],
       cta: 'Ler o guia do conjunto grande',
-      note: 'Este conjunto ainda não é publicado nos pacotes de React, Angular ou Blazor. Usa-se baixando o SVG ou o PNG e colocando-o no seu projeto.',
+      note: 'Este conjunto ainda não é publicado nos pacotes de React, Angular, Svelte ou Blazor. Usa-se baixando o SVG ou o PNG e colocando-o no seu projeto.',
     },
     symbols: {
       label: 'Symbols',
@@ -375,7 +375,7 @@ export const SET_INFO: Record<Lang, Record<IconSet, SetInfo>> = {
         ['Uso', 'Download SVG · PNG'],
       ],
       cta: 'Ler o guia de symbols',
-      note: 'Os symbols não viajam nos pacotes de React, Angular ou Blazor: são peças para slides, infográficos e peças gráficas. Usam-se baixando o SVG ou o PNG.',
+      note: 'Os symbols não viajam nos pacotes de React, Angular, Svelte ou Blazor: são peças para slides, infográficos e peças gráficas. Usam-se baixando o SVG ou o PNG.',
     },
   },
 }
@@ -490,19 +490,19 @@ export const STEPS: Record<Lang, Array<[string, string, string]>> = {
   es: [
     ['1', 'Abre un issue en el repositorio', 'github.com/Mteheran/colombia-icons/issues → New issue. Un issue por icono o por error.'],
     ['2', 'Di qué tipo es', 'Error de render o export, o propuesta de icono nuevo. Pon el tipo en el título: [bug] o [icono].'],
-    ['3', 'Da el contexto', 'Paquete y versión (React, Angular o Blazor), navegador, id del icono y color usado.'],
+    ['3', 'Da el contexto', 'Paquete y versión (React, Angular, Svelte o Blazor), navegador, id del icono y color usado.'],
     ['4', 'Adjunta evidencia o referencia', 'Captura del problema, o fotos del objeto real si propones un icono nuevo. Añade la categoría sugerida.'],
   ],
   en: [
     ['1', 'Open an issue in the repo', 'github.com/Mteheran/colombia-icons/issues → New issue. One issue per icon or per bug.'],
     ['2', 'State the type', 'Render/export bug, or a new icon proposal. Put the type in the title: [bug] or [icon].'],
-    ['3', 'Give the context', 'Package and version (React, Angular or Blazor), browser, icon id and color used.'],
+    ['3', 'Give the context', 'Package and version (React, Angular, Svelte or Blazor), browser, icon id and color used.'],
     ['4', 'Attach evidence or reference', 'A screenshot of the problem, or photos of the real object if you propose a new icon. Add the suggested category.'],
   ],
   pt: [
     ['1', 'Abra um issue no repositório', 'github.com/Mteheran/colombia-icons/issues → New issue. Um issue por ícone ou por erro.'],
     ['2', 'Diga qual é o tipo', 'Erro de render ou export, ou proposta de ícone novo. Ponha o tipo no título: [bug] ou [icono].'],
-    ['3', 'Dê o contexto', 'Pacote e versão (React, Angular ou Blazor), navegador, id do ícone e cor usada.'],
+    ['3', 'Dê o contexto', 'Pacote e versão (React, Angular, Svelte ou Blazor), navegador, id do ícone e cor usada.'],
     ['4', 'Anexe evidência ou referência', 'Captura do problema, ou fotos do objeto real se propõe um ícone novo. Adicione a categoria sugerida.'],
   ],
 }

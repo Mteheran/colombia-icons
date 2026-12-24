@@ -26,7 +26,7 @@ export function Hero({ t, fw, onFw, color, svgById }: Props) {
       <div className="hero-copy">
         <div className="hero-pill">
           <span className="hero-pill-dot" />
-          React · Angular · Blazor
+          React · Angular · Svelte · Blazor
         </div>
         <h1 className="hero-h1">
           {t.h1a}

@@ -1,8 +1,8 @@
 {
   "name": "colombia-icons",
-  "version": "0.35.0",
+  "version": "0.36.0",
   "private": true,
-  "description": "Line-icon SVG icon library inspired by Colombia — monorepo for the React, Angular, and Blazor packages plus the companion site.",
+  "description": "Line-icon SVG icon library inspired by Colombia — monorepo for the React, Angular, Svelte, and Blazor packages plus the companion site.",
   "license": "MIT",
   "repository": {
     "type": "git",
